@@ -1,0 +1,63 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <!-- Parent POM declaration -->
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.finverse</groupId>
+  <artifactId>finverse</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>FinVerse - Microservices</name>
+
+  <!-- Centralized dependency management -->
+  <dependencyManagement>
+    <dependencies>
+      <!-- Spring Boot BOM -->
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>3.3.4</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <!-- Spring Cloud BOM -->
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-dependencies</artifactId>
+        <version>2023.0.3</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <!-- Plugins management -->
+  <build>
+    <pluginManagement>
+      <plugins>
+        <!-- Spring Boot Maven Plugin -->
+        <plugin>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-maven-plugin</artifactId>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+
+  <!-- All submodules (microservices + shared libraries) -->
+  <modules>
+    <module>account-service</module>
+    <module>card-service</module>
+    <module>loan-service</module>
+    <module>api-gateway</module>
+    <module>config-server</module>
+    <module>discovery-server</module>
+    <module>common-dto</module>
+    <module>common-security</module>
+    <module>common-test</module>
+  </modules>
+</project>
